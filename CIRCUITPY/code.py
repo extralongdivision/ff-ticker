@@ -123,6 +123,8 @@ class FantasyData(AbstractLogger):
                 matchup.home_score = home_total_points if home_points_by is None else home_points_by
                 matchup.home_logo_fpath = f"logos/{self._league_id}_{home_team_id}.bmp"
                 matchup.home_abbv = teams[int(home_team_id)]
+
+                self.logger.debug(f"Stored {matchup}")
                 matchups.append(matchup)
             r.close()
             return matchups
